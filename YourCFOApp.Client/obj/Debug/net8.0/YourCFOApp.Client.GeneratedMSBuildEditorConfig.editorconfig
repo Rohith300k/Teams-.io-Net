@@ -9,29 +9,29 @@ build_property.EnforceExtendedAnalyzerRules =
 build_property._SupportedPlatformList = browser
 build_property.RootNamespace = YourCFOApp.Client
 build_property.RootNamespace = YourCFOApp.Client
-build_property.ProjectDir = /home/runner/workspace/Yourcfo-grow-Teams-V3/YCFO-Grow-Together-V2/YourCFO-Groe-/Teams/YourCFOApp.Client/
+build_property.ProjectDir = /home/runner/workspace/YourCFOApp.Client/
 build_property.RazorLangVersion = 7.0
 build_property.SupportLocalizedComponentNames = 
 build_property.GenerateRazorMetadataSourceChecksumAttributes = 
-build_property.MSBuildProjectDirectory = /home/runner/workspace/Yourcfo-grow-Teams-V3/YCFO-Grow-Together-V2/YourCFO-Groe-/Teams/YourCFOApp.Client
+build_property.MSBuildProjectDirectory = /home/runner/workspace/YourCFOApp.Client
 build_property._RazorSourceGeneratorDebug = 
 
-[/home/runner/workspace/Yourcfo-grow-Teams-V3/YCFO-Grow-Together-V2/YourCFO-Groe-/Teams/YourCFOApp.Client/App.razor]
+[/home/runner/workspace/YourCFOApp.Client/App.razor]
 build_metadata.AdditionalFiles.TargetPath = QXBwLnJhem9y
 build_metadata.AdditionalFiles.CssScope = 
 
-[/home/runner/workspace/Yourcfo-grow-Teams-V3/YCFO-Grow-Together-V2/YourCFO-Groe-/Teams/YourCFOApp.Client/Pages/Counter.razor]
+[/home/runner/workspace/YourCFOApp.Client/Pages/Counter.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXMvQ291bnRlci5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
 
-[/home/runner/workspace/Yourcfo-grow-Teams-V3/YCFO-Grow-Together-V2/YourCFO-Groe-/Teams/YourCFOApp.Client/_Imports.razor]
+[/home/runner/workspace/YourCFOApp.Client/_Imports.razor]
 build_metadata.AdditionalFiles.TargetPath = X0ltcG9ydHMucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 
 
-[/home/runner/workspace/Yourcfo-grow-Teams-V3/YCFO-Grow-Together-V2/YourCFO-Groe-/Teams/YourCFOApp.Client/Layout/MainLayout.razor]
+[/home/runner/workspace/YourCFOApp.Client/Layout/MainLayout.razor]
 build_metadata.AdditionalFiles.TargetPath = TGF5b3V0L01haW5MYXlvdXQucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = b-j7utytemae
 
-[/home/runner/workspace/Yourcfo-grow-Teams-V3/YCFO-Grow-Together-V2/YourCFO-Groe-/Teams/YourCFOApp.Client/Layout/NavMenu.razor]
+[/home/runner/workspace/YourCFOApp.Client/Layout/NavMenu.razor]
 build_metadata.AdditionalFiles.TargetPath = TGF5b3V0L05hdk1lbnUucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = b-0x909qbi9e

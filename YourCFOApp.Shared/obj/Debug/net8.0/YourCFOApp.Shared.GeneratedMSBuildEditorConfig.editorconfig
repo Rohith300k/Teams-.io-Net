@@ -8,4 +8,4 @@ build_property.PlatformNeutralAssembly =
 build_property.EnforceExtendedAnalyzerRules = 
 build_property._SupportedPlatformList = Linux,macOS,Windows
 build_property.RootNamespace = YourCFOApp.Shared
-build_property.ProjectDir = /home/runner/workspace/Yourcfo-grow-Teams-V3/YCFO-Grow-Together-V2/YourCFO-Groe-/Teams/YourCFOApp.Shared/
+build_property.ProjectDir = /home/runner/workspace/YourCFOApp.Shared/
