@@ -1,0 +1,124 @@
+@page "/login"
+@using System.Text.Json
+@using System.Text
+@inject HttpClient Http
+@inject NavigationManager Navigation
+@inject IJSRuntime JSRuntime
+
+<div class="min-h-screen flex items-center justify-center bg-background p-4">
+    <div class="w-full max-w-md">
+        <div class="shadow-lg border border-card-border bg-card rounded-lg">
+            <div class="text-center space-y-6 pb-8 p-6">
+                <!-- yourCFO Logo -->
+                <div class="flex justify-center">
+                    <img src="/logo.png" alt="yourCFO - partnering your growth" class="h-16 w-auto" />
+                </div>
+                <div>
+                    <h1 class="text-2xl font-semibold text-foreground">Employee Portal</h1>
+                    <p class="text-sm text-muted-foreground">Sign in with your phone number</p>
+                </div>
+            </div>
+            
+            <div class="px-6 pb-6">
+                <EditForm Model="@loginModel" OnValidSubmit="@HandleLogin">
+                    <DataAnnotationsValidator />
+                    
+                    <div class="space-y-4">
+                        <div class="space-y-2">
+                            <label for="phoneNumber" class="text-sm font-medium text-foreground flex items-center gap-2">
+                                <span>📱</span> Phone Number
+                            </label>
+                            <InputText @bind-Value="loginModel.PhoneNumber" 
+                                     id="phoneNumber"
+                                     class="flex h-12 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                                     placeholder="Enter your phone number" />
+                            <ValidationMessage For="@(() => loginModel.PhoneNumber)" class="text-red-500 text-xs" />
+                        </div>
+
+                        @if (!string.IsNullOrEmpty(errorMessage))
+                        {
+                            <div class="p-3 rounded-md bg-red-50 border border-red-200 text-red-700 text-sm">
+                                @errorMessage
+                            </div>
+                        }
+
+                        <button type="submit" 
+                               disabled="@isLoading"
+                               class="w-full flex justify-center items-center gap-2 h-12 px-4 py-2 bg-primary text-primary-foreground rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 hover:bg-primary/90">
+                            @if (isLoading)
+                            {
+                                <span class="animate-spin">⏳</span>
+                                <span>Signing in...</span>
+                            }
+                            else
+                            {
+                                <span>🔓</span>
+                                <span>Sign In</span>
+                            }
+                        </button>
+                    </div>
+                </EditForm>
+
+                <div class="mt-4 p-3 bg-blue-50 rounded-md border border-blue-200">
+                    <h3 class="text-sm font-medium text-blue-900 mb-2">Quick Test Login:</h3>
+                    <p class="text-xs text-blue-700">Enter any phone number to test the system</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-6 text-center text-xs text-gray-500">
+            <p>Secure authentication • Session-based login</p>
+        </div>
+    </div>
+</div>
+
+@code {
+    private LoginRequest loginModel = new();
+    private string errorMessage = "";
+    private bool isLoading = false;
+
+    private async Task HandleLogin()
+    {
+        if (string.IsNullOrWhiteSpace(loginModel.PhoneNumber))
+        {
+            errorMessage = "Please enter your phone number to login.";
+            return;
+        }
+
+        isLoading = true;
+        errorMessage = "";
+
+        try
+        {
+            var json = JsonSerializer.Serialize(loginModel);
+            var content = new StringContent(json, Encoding.UTF8, "application/json");
+            
+            var response = await Http.PostAsync("/api/auth/login", content);
+
+            if (response.IsSuccessStatusCode)
+            {
+                await JSRuntime.InvokeVoidAsync("alert", "Login successful! Redirecting to dashboard...");
+                Navigation.NavigateTo("/dashboard");
+            }
+            else
+            {
+                var errorResponse = await response.Content.ReadAsStringAsync();
+                errorMessage = "Invalid phone number or account inactive. Please check your number and try again.";
+            }
+        }
+        catch (Exception ex)
+        {
+            errorMessage = "Login failed. Please try again.";
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+
+    public class LoginRequest
+    {
+        [Required(ErrorMessage = "Phone number is required")]
+        public string PhoneNumber { get; set; } = "";
+    }
+}

@@ -1,0 +1,142 @@
+@page "/employees"
+@using System.Text.Json
+@inject HttpClient Http
+@inject IJSRuntime JSRuntime
+
+<div class="min-h-screen flex bg-app-background">
+    <div class="flex-1 flex flex-col">
+        <header class="bg-background border-b border-border px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h1 class="text-2xl font-semibold text-foreground">Team Members</h1>
+                    <p class="text-muted-foreground">Manage your team and view employee details</p>
+                </div>
+                <button class="px-4 py-2 bg-primary text-primary-foreground rounded-md text-sm font-medium hover:bg-primary/90 flex items-center gap-2">
+                    <span>➕</span> Add Employee
+                </button>
+            </div>
+        </header>
+        
+        <main class="flex-1 p-6 overflow-y-auto">
+            <div class="bg-card rounded-lg shadow-sm border border-card-border">
+                <div class="p-6 border-b border-border">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-lg font-semibold text-foreground">Employee Directory</h3>
+                        <div class="flex items-center gap-4">
+                            <input type="text" 
+                                   placeholder="Search employees..." 
+                                   class="px-3 py-2 border border-input rounded-md text-sm bg-background" />
+                            <select class="px-3 py-2 border border-input rounded-md text-sm bg-background">
+                                <option value="">All Departments</option>
+                                <option value="Engineering">Engineering</option>
+                                <option value="Design">Design</option>
+                                <option value="Marketing">Marketing</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="divide-y divide-border">
+                    @if (employees == null)
+                    {
+                        <div class="p-6 text-center">
+                            <p class="text-muted-foreground">Loading employees...</p>
+                        </div>
+                    }
+                    else if (!employees.Any())
+                    {
+                        <div class="p-6 text-center">
+                            <div class="text-muted-foreground mb-4">
+                                <span class="text-4xl">👥</span>
+                            </div>
+                            <p class="text-muted-foreground">No employees found</p>
+                        </div>
+                    }
+                    else
+                    {
+                        @foreach (var employee in employees)
+                        {
+                            <div class="p-6 hover:bg-background/50 transition-colors cursor-pointer" @onclick="() => ViewEmployeeDetails(employee.Id)">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center gap-4">
+                                        <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center">
+                                            <span class="text-primary font-semibold text-lg">
+                                                @(employee.Name?.FirstOrDefault())
+                                            </span>
+                                        </div>
+                                        <div>
+                                            <h4 class="text-base font-medium text-foreground">@employee.Name</h4>
+                                            <p class="text-sm text-muted-foreground">@employee.Designation • @employee.Department</p>
+                                            <p class="text-xs text-muted-foreground">📱 @employee.PhoneNumber</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        @if (employee.IsActive)
+                                        {
+                                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                                                Active
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800">
+                                                Inactive
+                                            </span>
+                                        }
+                                        <span class="text-muted-foreground text-sm">→</span>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    }
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+@code {
+    private List<Employee>? employees;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            // Load employees from API
+            var response = await Http.GetAsync("/api/employees");
+            if (response.IsSuccessStatusCode)
+            {
+                var json = await response.Content.ReadAsStringAsync();
+                employees = JsonSerializer.Deserialize<List<Employee>>(json, new JsonSerializerOptions
+                {
+                    PropertyNamingPolicy = JsonNamingPolicy.CamelCase
+                }) ?? new List<Employee>();
+            }
+            else
+            {
+                employees = new List<Employee>();
+            }
+        }
+        catch (Exception ex)
+        {
+            await JSRuntime.InvokeVoidAsync("console.error", "Failed to load employees:", ex.Message);
+            employees = new List<Employee>();
+        }
+    }
+
+    private void ViewEmployeeDetails(string employeeId)
+    {
+        // TODO: Navigate to employee details page
+        JSRuntime.InvokeVoidAsync("alert", $"View details for employee {employeeId}");
+    }
+
+    public class Employee
+    {
+        public string Id { get; set; } = "";
+        public string Name { get; set; } = "";
+        public string Department { get; set; } = "";
+        public string? Designation { get; set; }
+        public string PhoneNumber { get; set; } = "";
+        public bool IsActive { get; set; }
+    }
+}

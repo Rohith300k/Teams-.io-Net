@@ -1,0 +1,121 @@
+@page "/dashboard"
+@page "/"
+
+<div class="min-h-screen flex bg-app-background">
+    <div class="flex-1 flex flex-col">
+        <header class="bg-background border-b border-border px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h1 class="text-2xl font-semibold text-foreground">Dashboard Overview</h1>
+                    <p class="text-muted-foreground">Monitor your team's productivity and performance</p>
+                </div>
+                <button class="px-4 py-2 bg-primary text-primary-foreground rounded-md text-sm font-medium hover:bg-primary/90">
+                    📊 Export Report
+                </button>
+            </div>
+        </header>
+        
+        <main class="flex-1 p-6 overflow-y-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                
+                <!-- Quick Actions -->
+                <div class="space-y-6">
+                    <div class="bg-card rounded-lg shadow-sm border border-card-border p-6">
+                        <h3 class="text-lg font-semibold text-foreground mb-4 flex items-center gap-2">
+                            <span>⚡</span> Quick Actions
+                        </h3>
+                        <div class="grid grid-cols-2 gap-3">
+                            <button class="p-3 bg-blue-50 hover:bg-blue-100 rounded-lg text-sm font-medium text-blue-700 border border-blue-200 transition-colors">
+                                <div class="text-blue-600 mb-1">💬</div>
+                                Send Message
+                            </button>
+                            <button class="p-3 bg-green-50 hover:bg-green-100 rounded-lg text-sm font-medium text-green-700 border border-green-200 transition-colors">
+                                <div class="text-green-600 mb-1">📊</div>
+                                Generate Report
+                            </button>
+                            <button class="p-3 bg-purple-50 hover:bg-purple-100 rounded-lg text-sm font-medium text-purple-700 border border-purple-200 transition-colors">
+                                <div class="text-purple-600 mb-1">👤</div>
+                                Add Employee
+                            </button>
+                            <button class="p-3 bg-orange-50 hover:bg-orange-100 rounded-lg text-sm font-medium text-orange-700 border border-orange-200 transition-colors">
+                                <div class="text-orange-600 mb-1">⚙️</div>
+                                Bot Settings
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Team Overview -->
+                    <div class="bg-card rounded-lg shadow-sm border border-card-border p-6">
+                        <h3 class="text-lg font-semibold text-foreground mb-4 flex items-center gap-2">
+                            <span>👥</span> Team Overview
+                        </h3>
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-center">
+                                <span class="text-muted-foreground">Total Employees</span>
+                                <span class="text-2xl font-bold text-foreground">@employeeCount</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-muted-foreground">Active Tasks</span>
+                                <span class="text-2xl font-bold text-green-600">@activeTaskCount</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-muted-foreground">Completed Today</span>
+                                <span class="text-2xl font-bold text-blue-600">@completedTodayCount</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="lg:col-span-2">
+                    <div class="bg-card rounded-lg shadow-sm border border-card-border p-6">
+                        <h3 class="text-lg font-semibold text-foreground mb-4 flex items-center gap-2">
+                            <span>📈</span> Recent Activity
+                        </h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-3 p-3 bg-background rounded-lg border">
+                                <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center">
+                                    <span class="text-green-600 text-sm">✓</span>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="text-sm font-medium text-foreground">Task completed by John Doe</p>
+                                    <p class="text-xs text-muted-foreground">2 minutes ago</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3 p-3 bg-background rounded-lg border">
+                                <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
+                                    <span class="text-blue-600 text-sm">+</span>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="text-sm font-medium text-foreground">New task assigned to Jane Smith</p>
+                                    <p class="text-xs text-muted-foreground">15 minutes ago</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3 p-3 bg-background rounded-lg border">
+                                <div class="w-8 h-8 bg-orange-100 rounded-full flex items-center justify-center">
+                                    <span class="text-orange-600 text-sm">⏰</span>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="text-sm font-medium text-foreground">Time entry logged by Mike Johnson</p>
+                                    <p class="text-xs text-muted-foreground">1 hour ago</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+@code {
+    private int employeeCount = 12;
+    private int activeTaskCount = 28;
+    private int completedTodayCount = 15;
+
+    protected override async Task OnInitializedAsync()
+    {
+        // TODO: Load actual data from API
+        await Task.CompletedTask;
+    }
+}
