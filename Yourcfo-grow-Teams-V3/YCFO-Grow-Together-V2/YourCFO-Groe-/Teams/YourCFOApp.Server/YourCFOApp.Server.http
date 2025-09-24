@@ -1,0 +1,6 @@
+@YourCFOApp.Server_HostAddress = http://localhost:5022
+
+GET {{YourCFOApp.Server_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -1,0 +1,11 @@
+{
+  "Version": 1,
+  "Hash": "2tuf3vNI4RkPM7Wg5MFy0QpMIL+LQPjdbwcGYq/b1OM=",
+  "Source": "YourCFOApp.Server",
+  "BasePath": "_content/YourCFOApp.Server",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": []
+}

@@ -1,0 +1,12 @@
+/home/runner/workspace/YCFO-Grow-Together-V2/YourCFO-Groe-/Teams/YourCFOApp.Shared/bin/Debug/net8.0/YourCFOApp.Shared.deps.json
+/home/runner/workspace/YCFO-Grow-Together-V2/YourCFO-Groe-/Teams/YourCFOApp.Shared/bin/Debug/net8.0/YourCFOApp.Shared.dll
+/home/runner/workspace/YCFO-Grow-Together-V2/YourCFO-Groe-/Teams/YourCFOApp.Shared/bin/Debug/net8.0/YourCFOApp.Shared.pdb
+/home/runner/workspace/YCFO-Grow-Together-V2/YourCFO-Groe-/Teams/YourCFOApp.Shared/obj/Debug/net8.0/YourCFOApp.Shared.GeneratedMSBuildEditorConfig.editorconfig
+/home/runner/workspace/YCFO-Grow-Together-V2/YourCFO-Groe-/Teams/YourCFOApp.Shared/obj/Debug/net8.0/YourCFOApp.Shared.AssemblyInfoInputs.cache
+/home/runner/workspace/YCFO-Grow-Together-V2/YourCFO-Groe-/Teams/YourCFOApp.Shared/obj/Debug/net8.0/YourCFOApp.Shared.AssemblyInfo.cs
+/home/runner/workspace/YCFO-Grow-Together-V2/YourCFO-Groe-/Teams/YourCFOApp.Shared/obj/Debug/net8.0/YourCFOApp.Shared.csproj.CoreCompileInputs.cache
+/home/runner/workspace/YCFO-Grow-Together-V2/YourCFO-Groe-/Teams/YourCFOApp.Shared/obj/Debug/net8.0/YourCFOApp.Shared.sourcelink.json
+/home/runner/workspace/YCFO-Grow-Together-V2/YourCFO-Groe-/Teams/YourCFOApp.Shared/obj/Debug/net8.0/YourCFOApp.Shared.dll
+/home/runner/workspace/YCFO-Grow-Together-V2/YourCFO-Groe-/Teams/YourCFOApp.Shared/obj/Debug/net8.0/refint/YourCFOApp.Shared.dll
+/home/runner/workspace/YCFO-Grow-Together-V2/YourCFO-Groe-/Teams/YourCFOApp.Shared/obj/Debug/net8.0/YourCFOApp.Shared.pdb
+/home/runner/workspace/YCFO-Grow-Together-V2/YourCFO-Groe-/Teams/YourCFOApp.Shared/obj/Debug/net8.0/ref/YourCFOApp.Shared.dll
