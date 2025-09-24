@@ -1,30 +1,30 @@
 {
   "format": 1,
   "restore": {
-    "/home/runner/workspace/YCFO-Grow-Together-V2/YourCFO-Groe-/Teams/YourCFOApp.Shared/YourCFOApp.Shared.csproj": {}
+    "/home/runner/workspace/YourCFOApp.Shared/YourCFOApp.Shared.csproj": {}
   },
   "projects": {
-    "/home/runner/workspace/YCFO-Grow-Together-V2/YourCFO-Groe-/Teams/YourCFOApp.Shared/YourCFOApp.Shared.csproj": {
+    "/home/runner/workspace/YourCFOApp.Shared/YourCFOApp.Shared.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/home/runner/workspace/YCFO-Grow-Together-V2/YourCFO-Groe-/Teams/YourCFOApp.Shared/YourCFOApp.Shared.csproj",
+        "projectUniqueName": "/home/runner/workspace/YourCFOApp.Shared/YourCFOApp.Shared.csproj",
         "projectName": "YourCFOApp.Shared",
-        "projectPath": "/home/runner/workspace/YCFO-Grow-Together-V2/YourCFO-Groe-/Teams/YourCFOApp.Shared/YourCFOApp.Shared.csproj",
+        "projectPath": "/home/runner/workspace/YourCFOApp.Shared/YourCFOApp.Shared.csproj",
         "packagesPath": "/home/runner/.nuget/packages/",
-        "outputPath": "/home/runner/workspace/YCFO-Grow-Together-V2/YourCFO-Groe-/Teams/YourCFOApp.Shared/obj/",
+        "outputPath": "/home/runner/workspace/YourCFOApp.Shared/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "/home/runner/.nuget/NuGet/NuGet.Config"
         ],
         "originalTargetFrameworks": [
-          "net8.0"
+          "net7.0"
         ],
         "sources": {
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
-          "net8.0": {
-            "targetAlias": "net8.0",
+          "net7.0": {
+            "targetAlias": "net7.0",
             "projectReferences": {}
           }
         },
@@ -32,16 +32,11 @@
           "warnAsError": [
             "NU1605"
           ]
-        },
-        "restoreAuditProperties": {
-          "enableAudit": "true",
-          "auditLevel": "low",
-          "auditMode": "direct"
         }
       },
       "frameworks": {
-        "net8.0": {
-          "targetAlias": "net8.0",
+        "net7.0": {
+          "targetAlias": "net7.0",
           "imports": [
             "net461",
             "net462",
@@ -58,7 +53,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/nix/store/xd9xy9mf4wmmlcdk51kzvsrnazqsajfz-dotnet-sdk-8.0.412/share/dotnet/sdk/8.0.412/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "/nix/store/4k08ckhym1bcwnsk52j201a80l2xrkhp-dotnet-sdk-7.0.410/sdk/7.0.410/RuntimeIdentifierGraph.json"
         }
       }
     }

@@ -1,0 +1,11 @@
+/home/runner/workspace/YourCFOApp.Shared/bin/Debug/net7.0/YourCFOApp.Shared.deps.json
+/home/runner/workspace/YourCFOApp.Shared/bin/Debug/net7.0/YourCFOApp.Shared.dll
+/home/runner/workspace/YourCFOApp.Shared/bin/Debug/net7.0/YourCFOApp.Shared.pdb
+/home/runner/workspace/YourCFOApp.Shared/obj/Debug/net7.0/YourCFOApp.Shared.GeneratedMSBuildEditorConfig.editorconfig
+/home/runner/workspace/YourCFOApp.Shared/obj/Debug/net7.0/YourCFOApp.Shared.AssemblyInfoInputs.cache
+/home/runner/workspace/YourCFOApp.Shared/obj/Debug/net7.0/YourCFOApp.Shared.AssemblyInfo.cs
+/home/runner/workspace/YourCFOApp.Shared/obj/Debug/net7.0/YourCFOApp.Shared.csproj.CoreCompileInputs.cache
+/home/runner/workspace/YourCFOApp.Shared/obj/Debug/net7.0/YourCFOApp.Shared.dll
+/home/runner/workspace/YourCFOApp.Shared/obj/Debug/net7.0/refint/YourCFOApp.Shared.dll
+/home/runner/workspace/YourCFOApp.Shared/obj/Debug/net7.0/YourCFOApp.Shared.pdb
+/home/runner/workspace/YourCFOApp.Shared/obj/Debug/net7.0/ref/YourCFOApp.Shared.dll
